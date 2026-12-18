@@ -43,7 +43,75 @@ header,main,footer{padding:14px}
 .art svg{position:static;display:block;height:auto}.art{aspect-ratio:auto}
 .panel,#cards button{padding:16px}.buttons{flex-wrap:wrap}
 }
-</style></head><body><header><div><div class="brand">S Q L / D E T E K T I V</div><div style="font-size:12px;color:#a8b9c6">Kriminalakte 047 · SQLite · Offline</div></div><div class="tag" id="status">FALL OFFEN</div></header><main><div id="home"><div class="lead"><section class="panel"><div class="eyebrow">Augsburg · 16. Oktober 2026</div><h1>Der Fall<br>Nachtschicht</h1><p>Im Lager Nord wird der Buchhalter <b>Leon Berger</b> tot aufgefunden. Kurz vor seinem Tod wollte er eine Unterschlagung anzeigen. Die Ermittler haben neun Datenquellen sichergestellt: Meldeakten, Fahrzeugregister, Zulassungsstelle, soziale Netzwerke, Fitnessstudio, Zutrittskontrolle, Kameras, Nachrichten und Überweisungen.</p><p>Dein Auftrag: <b>Ermittle die tatverdächtige Person und belege Motiv, Gelegenheit und falsches Alibi.</b></p><button class="primary" id="startGame"></button></section><section class="panel art"><svg viewBox="0 0 700 350" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#243e50"/><stop offset="1" stop-color="#07111d"/></linearGradient></defs><rect width="700" height="350" fill="url(#bg)"/><path d="M0 120 L260 30 L550 110 L700 70 V350 H0" fill="#162b38"/><path d="M0 315 L450 215 L700 270 V350 H0" fill="#243c47"/><rect x="100" y="50" width="350" height="225" fill="#091a25" stroke="#76969a" stroke-width="5"/><path d="M120 70h310v183H120z" fill="#172b36"/><g stroke="#607d89" stroke-width="5"><path d="M220 70v183M325 70v183M120 150h310"/></g><path d="M490 100h125v190H490z" fill="#0b1b24" stroke="#4c7181" stroke-width="4"/><path d="M525 195q22 -75 48 0l17 90h-83z" fill="#040f18"/><circle cx="550" cy="121" r="26" fill="#06121d"/><rect x="20" y="235" width="170" height="65" fill="#2b4450"/><text x="40" y="274" font-size="27" fill="#f0c57a" font-family="monospace">POLIZEI</text><path d="M0 345L700 345" stroke="#6a9295" stroke-width="4"/></svg><span>📍 Lager Nord · Tatzeitraum: 21:00–21:45 Uhr</span></section></div><div class="eyebrow" id="summary"></div><div id="cards"></div></div><div id="game" hidden><button id="back">← Zur Startseite</button><details class="panel" style="margin-bottom:14px"><summary style="cursor:pointer">Kapitelübersicht · 47 Aufgaben</summary><div id="overview"></div></details><div class="cols"><section class="panel"><div class="eyebrow">01 / Verfügbare Akten</div><h2>Datenbankschema</h2><p class="small">Hier siehst du nur die Tabellennamen und Spalten. Datensätze sind ausschließlich mit eigenen SQL-Abfragen zugänglich.</p><button onclick="document.getElementById('model').showModal()">Datenmodell öffnen ↗</button><dialog id="model" style="width:min(920px,94vw);max-height:90vh;border:none"><form method="dialog" style="position:sticky;top:0;text-align:right"><button>Schließen ×</button></form><svg style="width:100%;height:auto"
+
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;--g:min(1.2vw,1.55dvh);line-height:1.32}
+header,main,footer{width:100%;max-width:none;padding:.55em 3vw}
+main,#home,#cards{flex:1}
+main,#home{display:flex;flex-direction:column}
+#home{gap:var(--g)}
+#home .lead{margin:0;gap:var(--g);grid-template-columns:1.1fr 1fr;flex:auto}
+#home .panel:first-child{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#home .panel,#cards button{padding:.8em 1em}
+#home h1{font-size:2.25em;margin:.18em 0}
+#home br{display:none}
+#home p{margin:.32em 0}
+#home button,header .tag{min-height:0;padding:.45em .8em}
+#startGame{margin-top:.35em}
+#home .art{aspect-ratio:auto;padding:0}
+#cards{margin:0;gap:var(--g);grid-template-rows:repeat(2,1fr)}
+#cards button{gap:.3em;justify-content:center}
+#cards span{flex:0 1 auto}
+footer{padding-block:.35em .65em}
+#brief,dialog#details{color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#brief{display:none}
+#details{width:min(90vw,580px);font-size:max(16px,1em)}
+#details::backdrop{background:#000a}
+@media(max-aspect-ratio:1/1){
+#home .lead{grid-template-columns:1fr}
+#home .art{display:none}
+#cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,1fr)}
+}
+@media(min-aspect-ratio:1/1){
+#cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr)}
+.art svg{position:absolute;height:100%}.art span{position:absolute}
+}
+.compact #cards span,.compact footer,.compact #home .lead p:first-of-type,.compact header div[style]{display:none}
+.compact #brief{display:inline-block;margin-top:.35em}
+.compact #cards button,.compact #home .panel:first-child{padding:.55em}
+.compact #cards strong{font-size:1.04em}
+.compact #cards small{font-size:.76em;letter-spacing:0}
+.compact #home h1{font-size:1.55em}
+.compact #cards b{font-size:.8em}
+.compact header{font-size:.88em}
+.compact .brand{letter-spacing:.04em}
+@media(max-height:500px){
+.compact header,.compact #home .eyebrow:not(#summary){display:none}
+.compact #home p{display:none}
+}
+@media(min-width:1050px) and (min-height:590px){
+body:has(#game:not([hidden])) footer{display:none}
+#game{display:flex;flex-direction:column;flex:1;min-height:0}
+body:has(#game:not([hidden])){height:100dvh;font-size:clamp(14px,min(1.05vw,1.95vh),32px)}
+body:has(#game:not([hidden])) main{min-height:0}
+#back{align-self:flex-start;margin-bottom:.4em}
+#game details{max-height:38vh;overflow:auto;flex-shrink:0;padding:.6em}
+#game .cols{display:grid;grid-template-columns:.86fr 1.48fr 1fr;flex:1;min-height:0;grid-template-rows:100%}
+#game .cols>section{overflow:auto;grid-column:auto;grid-row:auto;padding:.85em}
+textarea{min-height:15vh;height:18vh}
+}
+
+@media(max-width:1049px),(max-height:589px){
+body:has(#game:not([hidden])){height:100dvh}
+body:has(#game:not([hidden])) footer{display:none}
+body:has(#game:not([hidden])) main{min-height:0;padding-block:6px}
+#game{min-height:0;overflow:auto;scrollbar-gutter:stable}
+#game .cols{display:flex;flex-direction:column}
+#game .cols>section:nth-child(2){order:-1}
+#game .cols>section{flex-shrink:0}
+#game details{padding:.5em}
+#back{margin-bottom:6px}
+}
+</style></head><body><header><div><div class="brand">S Q L / D E T E K T I V</div><div style="font-size:12px;color:#a8b9c6">Kriminalakte 047 · SQLite · Offline</div></div><div class="tag" id="status">FALL OFFEN</div></header><main><div id="home"><div class="lead"><section class="panel"><div class="eyebrow">Augsburg · 16. Oktober 2026</div><h1>Der Fall Nachtschicht</h1><p>Im Lager Nord wird der Buchhalter <b>Leon Berger</b> tot aufgefunden. Kurz vor seinem Tod wollte er eine Unterschlagung anzeigen. Die Ermittler haben neun Datenquellen sichergestellt: Meldeakten, Fahrzeugregister, Zulassungsstelle, soziale Netzwerke, Fitnessstudio, Zutrittskontrolle, Kameras, Nachrichten und Überweisungen.</p><p>Dein Auftrag: <b>Ermittle die tatverdächtige Person und belege Motiv, Gelegenheit und falsches Alibi.</b></p><button class="primary" id="startGame"></button></section><section class="panel art"><svg viewBox="0 0 700 350" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#243e50"/><stop offset="1" stop-color="#07111d"/></linearGradient></defs><rect width="700" height="350" fill="url(#bg)"/><path d="M0 120 L260 30 L550 110 L700 70 V350 H0" fill="#162b38"/><path d="M0 315 L450 215 L700 270 V350 H0" fill="#243c47"/><rect x="100" y="50" width="350" height="225" fill="#091a25" stroke="#76969a" stroke-width="5"/><path d="M120 70h310v183H120z" fill="#172b36"/><g stroke="#607d89" stroke-width="5"><path d="M220 70v183M325 70v183M120 150h310"/></g><path d="M490 100h125v190H490z" fill="#0b1b24" stroke="#4c7181" stroke-width="4"/><path d="M525 195q22 -75 48 0l17 90h-83z" fill="#040f18"/><circle cx="550" cy="121" r="26" fill="#06121d"/><rect x="20" y="235" width="170" height="65" fill="#2b4450"/><text x="40" y="274" font-size="27" fill="#f0c57a" font-family="monospace">POLIZEI</text><path d="M0 345L700 345" stroke="#6a9295" stroke-width="4"/></svg><span>📍 Lager Nord · Tatzeitraum: 21:00–21:45 Uhr</span></section></div><div class="eyebrow" id="summary"></div><div id="cards"></div></div><div id="game" hidden><button id="back">← Zur Startseite</button><details class="panel" style="margin-bottom:14px"><summary style="cursor:pointer">Kapitelübersicht · 47 Aufgaben</summary><div id="overview"></div></details><div class="cols"><section class="panel"><div class="eyebrow">01 / Verfügbare Akten</div><h2>Datenbankschema</h2><p class="small">Hier siehst du nur die Tabellennamen und Spalten. Datensätze sind ausschließlich mit eigenen SQL-Abfragen zugänglich.</p><button onclick="document.getElementById('model').showModal()">Datenmodell öffnen ↗</button><dialog id="model" style="width:min(920px,94vw);max-height:90vh;border:none"><form method="dialog" style="position:sticky;top:0;text-align:right"><button>Schließen ×</button></form><svg style="width:100%;height:auto"
  viewBox="0.00 0.00 936.20 1706.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 1684.6)">
 <title>ERD</title>
@@ -368,4 +436,24 @@ function enterCase(){render();$('home').hidden=true;$('game').hidden=false;windo
 $('startGame').onclick=enterCase;
 $('back').onclick=()=>{drawHome();$('game').hidden=true;$('home').hidden=false;window.scrollTo(0,0)};
 drawHome();
+</script><script>
+(()=>{
+const home=document.querySelector('#home'),body=document.body, cards=document.querySelector('#cards');
+const brief=document.createElement('button'),details=document.createElement('dialog');
+brief.id='brief';brief.textContent='Fallakte';details.id='details';
+const row=document.createElement('div'),start=document.querySelector('#startGame');
+start.before(row);row.append(start,' ',brief);body.append(details);
+brief.onclick=()=>{details.innerHTML='<form method="dialog"><button>Schließen ×</button></form><h2>Der Fall Nachtschicht</h2>'+[...home.querySelectorAll('.lead p')].map(p=>p.outerHTML).join('')+[...cards.children].map(c=>'<p><b>'+c.querySelector('strong').textContent+'</b><br>'+c.querySelector('span').textContent+'</p>').join('');details.showModal()};
+function fit(){
+ body.style.fontSize='';body.classList.remove('compact');
+ if(home.hidden)return;
+ const fits=n=>{body.style.fontSize=n+'px';return body.offsetHeight<=innerHeight && body.scrollWidth<=innerWidth};
+ if(!fits(14)||innerWidth<580)body.classList.add('compact');
+ let lo=12,hi=Math.min(innerWidth/21,innerHeight/24,54);
+ for(let i=0;i<9;i++){let mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid}
+ fits(Math.floor(lo*10)/10);
+}
+new MutationObserver(fit).observe(home,{attributes:true,attributeFilter:['hidden']});
+addEventListener('resize',fit);document.fonts.ready.then(fit);fit()
+})();
 </script></body></html>
